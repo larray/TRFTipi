@@ -7,7 +7,7 @@
   "port": 3003,
   "categories": ["utilities", "network"],
   "description": "Pulsarr reads your own watchlist and the watchlists of your Plex friends. Anyone who isn't a friend of your Plex account is skipped.  Each friend also decides who can see their watchlist, in their own Plex privacy settings. If it's set to Private, Pulsarr can't see it, and Plex doesn't say so. It looks the same as an empty watchlist. They can change it from the privacy icon next to Watchlist on their Plex profile, or in the Plex web app under Settings > Account > Account Visibility & Activity Sharing.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.2.0",
   "source": "https://jamcalli.github.io/Pulsarr/",
   "website": "https://jamcalli.github.io/Pulsarr/",
@@ -16,66 +16,7 @@
   "min_tipi_version": "4.5.0",
   "supported_architectures": ["amd64"],
   "form_fields": [
-    {
-      "type": "email",
-      "label": "Admin email",
-      "hint": "Login for the dashboard. Created on first start only.",
-      "required": true,
-      "env_variable": "SIMPLERELAY_ADMIN_EMAIL"
-    },
-    {
-      "type": "password",
-      "label": "Admin password",
-      "hint": "At least 12 characters. Used once to create the admin account; change it later in the dashboard.",
-      "min": 12,
-      "max": 128,
-      "required": true,
-      "env_variable": "SIMPLERELAY_ADMIN_PASSWORD"
-    },
-    {
-      "type": "fqdnip",
-      "label": "Relay hostname",
-      "hint": "Name or IP your devices use to reach the relay. Used for the SMTP greeting and DNS checks.",
-      "placeholder": "relay.example.com",
-      "required": true,
-      "env_variable": "SIMPLERELAY_HOSTNAME"
-    },
-    {
-      "type": "ip",
-      "label": "Public IP (optional)",
-      "hint": "Only needed if you want the relay to identify itself with a public IP. Leave blank otherwise.",
-      "required": false,
-      "env_variable": "SIMPLERELAY_PUBLIC_IP"
-    },
-    {
-      "type": "text",
-      "label": "Dashboard served over HTTPS?",
-      "hint": "Choose Yes only if you open the dashboard through an https:// address; the login cookie then refuses plain HTTP.",
-      "required": true,
-      "options": [
-        { "label": "No (plain HTTP, e.g. http://host:8580)", "value": "false" },
-        { "label": "Yes (https:// domain via Traefik)", "value": "true" }
-      ],
-      "env_variable": "SIMPLERELAY_COOKIE_SECURE"
-    },
-    {
-      "type": "random",
-      "label": "Database password",
-      "min": 32,
-      "encoding": "hex",
-      "required": true,
-      "env_variable": "SIMPLERELAY_DB_PASSWORD"
-    },
-    {
-      "type": "random",
-      "label": "Secret key",
-      "hint": "Signs logins and encrypts stored provider passwords. Back it up: if it changes, saved provider passwords must be re-entered.",
-      "min": 64,
-      "encoding": "hex",
-      "required": true,
-      "env_variable": "SIMPLERELAY_SECRET_KEY"
-    }
   ],
   "created_at": 1796423327125,
-  "updated_at": 1796423337877
+  "updated_at": 1796434224649
 }
