@@ -52,7 +52,7 @@ describe("each app should have a valid config.json", async () => {
 
       if (parsed instanceof type.errors) {
         const validationError = fromError(parsed);
-        console.error(`Error parsing config.json for app ${app}:`, validationError.toString());
+        console.error(`Error parsing config.json for app ${app}:\n${parsed.summary}`);
       }
 
       expect(parsed instanceof type.errors).toBe(false)
@@ -69,9 +69,8 @@ describe("each app should have a valid docker-compose.yml", async () => {
       const parsed = dynamicComposeSchema(YAML.parse(fileContent || '{}'))
 
       if (parsed instanceof type.errors) {
-        const validationError = fromError(parsed);
-        console.error(`Error parsing docker-compose.yml for app ${app}:`, validationError.toString());
-      }
+        console.error(`Error parsing docker-compose.yml for app ${app}:\n${parsed.summary}`);
+    }
 
       expect(parsed instanceof type.errors).toBe(false)
     })
