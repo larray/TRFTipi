@@ -1,0 +1,20 @@
+x-runtipi:
+  schema_version: 2
+services:
+  weaver:
+    image: ghcr.io/scryer-media/weaver:0.18.1
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      - WEAVER_BOOTSTRAP_LOGIN_USERNAME=${WEAVER_ADMIN_USERNAME}
+      - WEAVER_BOOTSTRAP_LOGIN_PASSWORD=${WEAVER_ADMIN_PASSWORD}
+      - WEAVER_INTERMEDIATE_DIR=/data/usenet/incomplete
+      - WEAVER_COMPLETE_DIR=/data/usenet/complete
+      - WEAVER_DISABLE_SELF_UPGRADE=1
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${ROOT_FOLDER_HOST}/media:/data
+    x-runtipi:
+      internal_port: "9090"
+      is_main: true
