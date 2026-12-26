@@ -4,6 +4,12 @@ short_desc: Self-contained PXE and HTTP boot server.
 version: 0.1.80
 ---
 
+## On RunTipi
+
+- Enter the LAN IP of your Docker host at install. PXE clients and the web interface forwarder both use it.
+- Bootimus runs on the host network. A small `bootimus-proxy` container forwards the web interface, so RunTipi's expose and local domain options work.
+- The admin interface is also reachable at `http://<server IP>:8082`.
+
 <p align="center">
   <img src="metadata/bootimus_logo.png" alt="bootimus">
 </p>

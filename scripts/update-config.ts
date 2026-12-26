@@ -3,16 +3,20 @@ import fs from "node:fs/promises";
 import YAML from "yaml";
 
 // Run by Renovate after it changes an image tag. Bumps tipi_version and
-// updated_at, and sets version when the image belongs to the main service.
+// updated_at, and sets version when the image belongs to the main service, or
+// to the service named by a "# runtipi-version-service: <name>" comment.
 const [packageFile, depName, newValue] = process.argv.slice(2);
 
 type Service = { image?: string; "x-runtipi"?: { is_main?: boolean } };
 
-const isMainImage = async () => {
-  const compose = YAML.parse(await fs.readFile(packageFile!, "utf-8"));
+const isVersionImage = async () => {
+  const text = await fs.readFile(packageFile!, "utf-8");
+  const named = /^# runtipi-version-service: *(\S+)/m.exec(text)?.[1];
+  const services = Object.entries<Service>(YAML.parse(text).services);
 
-  return Object.values<Service>(compose.services).some(
-    (service) => service["x-runtipi"]?.is_main && service.image?.startsWith(`${depName}:`),
+  return services.some(
+    ([name, service]) =>
+      (named ? name === named : service["x-runtipi"]?.is_main) && service.image?.startsWith(`${depName}:`),
   );
 };
 
@@ -31,7 +35,7 @@ const updateAppConfig = async () => {
 
   config = setValue(config, "tipi_version", (old) => String(Number(old) + 1));
   config = setValue(config, "updated_at", () => String(Date.now()));
-  if (await isMainImage()) {
+  if (await isVersionImage()) {
     config = setValue(config, "version", () => JSON.stringify(newValue));
   }
 
