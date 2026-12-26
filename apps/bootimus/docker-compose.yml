@@ -1,6 +1,23 @@
+# runtipi-version-service: bootimus
 x-runtipi:
   schema_version: 2
 services:
+  # RunTipi adds no Traefik routes to a host-network service, so this forwarder
+  # on the normal Docker network is the main service and gets them instead.
+  bootimus-proxy:
+    image: alpine/socat:1.8.1.3
+    restart: unless-stopped
+    command:
+      - TCP-LISTEN:8082,fork,reuseaddr
+      - TCP:${BOOTIMUS_SERVER_ADDR}:8082
+    user: nobody
+    read_only: true
+    cap_drop:
+      - ALL
+    x-runtipi:
+      internal_port: "8082"
+      is_main: true
+
   bootimus:
     container_name: bootimus
     image: garybowers/bootimus:0.1.82
@@ -15,6 +32,3 @@ services:
       - ${APP_DATA_DIR}/data:/data
     cap_add:
       - NET_BIND_SERVICE
-    x-runtipi:
-      internal_port: "8082"
-      is_main: true

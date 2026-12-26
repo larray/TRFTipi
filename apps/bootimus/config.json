@@ -3,7 +3,7 @@
   "name": "Bootimus",
   "urn": "bootimus:_user",
   "available": true,
-  "port": 8082,
+  "port": 8380,
   "categories": [
     "development"
   ],
@@ -12,13 +12,13 @@
   "author": "bootimus.com - Gary Bowers",
   "source": "https://hub.docker.com/r/garybowers/bootimus",
   "website": "https://bootimus.com/",
-  "exposable": false,
+  "exposable": true,
   "no_gui": false,
   "supported_architectures": [
     "amd64",
     "arm64"
   ],
-  "tipi_version": 8,
+  "tipi_version": 9,
   "version": "0.1.82",
   "dynamic_config": true,
   "deprecated": false,
@@ -36,6 +36,6 @@
   ],
   "https": false,
   "created_at": 1795127575826,
-  "updated_at": 1798312360960,
+  "updated_at": 1798313667142,
   "force_pull": false
 }
