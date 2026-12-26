@@ -11,16 +11,26 @@ version: 0.1.80
 - The admin interface is also reachable at `http://<server IP>:8082`.
 
 <p align="center">
-  <img src="metadata/bootimus_logo.png" alt="bootimus">
+  <img src="https://raw.githubusercontent.com/larray/TRFTipi/main/apps/bootimus/metadata/bootimus_logo.png" alt="bootimus">
 </p>
 
 # Modern PXE/HTTP Boot Server
 
 **A production-ready, self-contained PXE and HTTP boot server** written in Go with embedded iPXE bootloaders, SQLite/PostgreSQL support, and a full-featured web admin interface. Deploy in seconds with a single binary or Docker container.
 
-# Once booted:
-# Check logs for admin password
-docker logs bootimus | grep "Password"
+## Admin password
+
+On the first start, Bootimus prints the password for the `admin` user to its log, once:
+
+```bash
+sudo docker logs bootimus 2>&1 | grep "Password"
+```
+
+If you missed it, set a new one. You will be prompted to type it twice:
+
+```bash
+sudo docker exec -it bootimus /bootimus user set-password admin
+```
 
 ## Website live
 ### [https://bootimus.com/](https://bootimus.com/)
