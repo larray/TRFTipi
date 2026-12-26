@@ -1,0 +1,44 @@
+{
+  "id": "weaver",
+  "name": "Weaver",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8180,
+  "tipi_version": 1,
+  "version": "0.18.1",
+  "categories": [
+    "media"
+  ],
+  "description": "Weaver is a Usenet downloader, with torrent support, that downloads, verifies, repairs and extracts in a single binary.",
+  "short_desc": "Usenet and torrent downloader",
+  "author": "Scryer Media",
+  "source": "https://github.com/scryer-media/weaver",
+  "website": "https://www.scryer.media/weaver/",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Username",
+      "min": 3,
+      "max": 50,
+      "required": true,
+      "env_variable": "WEAVER_ADMIN_USERNAME"
+    },
+    {
+      "type": "password",
+      "label": "Password",
+      "hint": "Used to create the login on first start only",
+      "min": 8,
+      "max": 64,
+      "required": true,
+      "env_variable": "WEAVER_ADMIN_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "created_at": 1798312893797,
+  "updated_at": 1798312893797
+}
