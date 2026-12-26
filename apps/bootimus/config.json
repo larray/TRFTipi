@@ -3,7 +3,7 @@
   "name": "Bootimus",
   "urn": "bootimus:_user",
   "available": true,
-  "port": 8081,
+  "port": 8082,
   "categories": [
     "development"
   ],
@@ -36,6 +36,6 @@
   ],
   "https": false,
   "created_at": 1795127575826,
-  "updated_at": 1798308877791,
+  "updated_at": 1798309774078,
   "force_pull": false
 }
