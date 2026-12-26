@@ -8,7 +8,7 @@ version: 0.1.80
 
 - Enter the LAN IP of your Docker host at install. PXE clients and the web interface forwarder both use it.
 - Bootimus runs on the host network. A small `bootimus-proxy` container forwards the web interface, so RunTipi's expose and local domain options work.
-- The admin interface is also reachable at `http://<server IP>:8082`.
+- The admin interface is also reachable at `http://<server IP>:<app port>` (8380 by default), or directly on port 8382. Allow containers to reach port 8382 if your host has a firewall.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/larray/TRFTipi/main/apps/bootimus/metadata/bootimus_logo.png" alt="bootimus">
