@@ -3,7 +3,7 @@ x-runtipi:
 services:
   bootimus:
     container_name: bootimus
-    image: garybowers/bootimus:0.1.81
+    image: garybowers/bootimus:0.1.82
     restart: unless-stopped
     network_mode: host
     environment:
