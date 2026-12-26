@@ -1,5 +1,5 @@
 import { expect, test, describe } from "bun:test";
-import { appInfoSchema, dynamicComposeSchema } from '@runtipi/common/schemas'
+import { appInfoSchema, dynamicComposeSchemaYaml } from '@runtipi/common/schemas'
 import { fromError } from 'zod-validation-error';
 import fs from 'node:fs'
 import path from 'node:path'
@@ -25,6 +25,21 @@ const getFile = async (app: string, file: string) => {
   } catch (err) {
     return null
   }
+}
+
+// RunTipi exports `internal_port` as a string and omits `x-runtipi.overrides`,
+// both of which the published schema rejects. Fill those in before validating.
+const normalizeCompose = (compose: any) => {
+  for (const service of Object.values<any>(compose?.services ?? {})) {
+    const extension = service?.['x-runtipi']
+    if (typeof extension?.internal_port === 'string' && /^\d+$/.test(extension.internal_port)) {
+      extension.internal_port = Number(extension.internal_port)
+    }
+  }
+  if (compose?.['x-runtipi']) {
+    compose['x-runtipi'].overrides ??= []
+  }
+  return compose
 }
 
 describe("each app should have the required files", async () => {
@@ -66,13 +81,21 @@ describe("each app should have a valid docker-compose.yml", async () => {
   for (const app of apps) {
     test(`app ${app} should have a valid docker-compose.yml`, async () => {
       const fileContent = await getFile(app, 'docker-compose.yml')
-      const parsed = dynamicComposeSchema(YAML.parse(fileContent || '{}'))
+      const compose = normalizeCompose(YAML.parse(fileContent || '{}'))
+      const parsed = dynamicComposeSchemaYaml(compose)
 
       if (parsed instanceof type.errors) {
         console.error(`Error parsing docker-compose.yml for app ${app}:\n${parsed.summary}`);
-    }
+      }
 
       expect(parsed instanceof type.errors).toBe(false)
+
+      const services = Object.values<any>(compose.services)
+      expect(services.length).toBeGreaterThan(0)
+      for (const service of services) {
+        expect(typeof service.image).toBe('string')
+      }
+      expect(services.filter((service) => service['x-runtipi']?.is_main).length).toBe(1)
     })
   }
 });

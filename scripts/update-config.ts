@@ -1,35 +1,45 @@
 import path from "node:path";
-import fs from "fs/promises";
+import fs from "node:fs/promises";
+import YAML from "yaml";
 
-const packageFile = process.argv[2];
-const newVersion = process.argv[3];
+// Run by Renovate after it changes an image tag. Bumps tipi_version and
+// updated_at, and sets version when the image belongs to the main service.
+const [packageFile, depName, newValue] = process.argv.slice(2);
 
-type AppConfig = {
-  tipi_version: string;
-  version: string;
-  updated_at: number;
+type Service = { image?: string; "x-runtipi"?: { is_main?: boolean } };
+
+const isMainImage = async () => {
+  const compose = YAML.parse(await fs.readFile(packageFile!, "utf-8"));
+
+  return Object.values<Service>(compose.services).some(
+    (service) => service["x-runtipi"]?.is_main && service.image?.startsWith(`${depName}:`),
+  );
 };
 
-const updateAppConfig = async (packageFile: string, newVersion: string) => {
-  try {
-    const packageRoot = path.dirname(packageFile);
-    const configPath = path.join(packageRoot, "config.json");
-
-    const config = await fs.readFile(configPath, "utf-8");
-    const configParsed = JSON.parse(config) as AppConfig;
-
-    configParsed.tipi_version = configParsed.tipi_version + 1;
-    configParsed.version = newVersion;
-    configParsed.updated_at = new Date().getTime();
-
-    await fs.writeFile(configPath, JSON.stringify(configParsed, null, 2));
-  } catch (e) {
-    console.error(`Failed to update app config, error: ${e}`);
+// Edits only the value, so the rest of the file keeps its formatting.
+const setValue = (json: string, key: string, value: (old: string) => string) => {
+  const pattern = new RegExp(`("${key}"\\s*:\\s*)("[^"]*"|\\d+)`);
+  if (!pattern.test(json)) {
+    throw new Error(`"${key}" not found in config.json`);
   }
+  return json.replace(pattern, (_, prefix, old) => prefix + value(old));
 };
 
-if (!packageFile || !newVersion) {
-  console.error("Usage: node update-config.js <packageFile> <newVersion>");
+const updateAppConfig = async () => {
+  const configPath = path.join(path.dirname(packageFile!), "config.json");
+  let config = await fs.readFile(configPath, "utf-8");
+
+  config = setValue(config, "tipi_version", (old) => String(Number(old) + 1));
+  config = setValue(config, "updated_at", () => String(Date.now()));
+  if (await isMainImage()) {
+    config = setValue(config, "version", () => JSON.stringify(newValue));
+  }
+
+  await fs.writeFile(configPath, config);
+};
+
+if (!packageFile || !depName || !newValue) {
+  console.error("Usage: bun update-config.ts <packageFile> <depName> <newValue>");
   process.exit(1);
 }
-updateAppConfig(packageFile, newVersion);
+await updateAppConfig();
