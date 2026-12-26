@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   companion:
-    image: ghcr.io/bitfocus/companion/companion:latest
+    image: ghcr.io/bitfocus/companion/companion:v5.1.5
     restart: unless-stopped
     ports:
       - 8000:8000/tcp
