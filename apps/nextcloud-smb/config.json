@@ -5,7 +5,7 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 8095,
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "35.0.4",
   "categories": [
     "data"
@@ -42,10 +42,9 @@
     }
   ],
   "supported_architectures": [
-    "arm64",
     "amd64"
   ],
   "min_tipi_version": "4.5.0",
   "created_at": 1798308877791,
-  "updated_at": 1798308877791
+  "updated_at": 1798310499295
 }
