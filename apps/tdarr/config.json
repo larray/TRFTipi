@@ -1,6 +1,6 @@
 {
   "id": "tdarr",
-  "name": "tdarr",
+  "name": "Tdarr",
   "urn": "tdarr:_user",
   "available": true,
   "port": 8265,
@@ -18,7 +18,7 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "2.86.01",
   "dynamic_config": true,
   "deprecated": false,
@@ -27,6 +27,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1786542923264,
-  "updated_at": 1786542923264,
+  "updated_at": 1798308877791,
   "force_pull": false
 }

@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id
+    image: ghcr.io/pocket-id/pocket-id:v3.4.0
     volumes:
       - ${APP_DATA_DIR}/data:/data
     environment:

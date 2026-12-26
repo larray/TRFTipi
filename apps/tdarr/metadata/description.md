@@ -1,5 +1,5 @@
 ---
-name: tdarr
+name: Tdarr
 short_desc: Distributed transcode automation
 version: 2.86.01
 ---

@@ -1,62 +1,77 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "automerge": false,
   "extends": [
     "config:recommended"
   ],
   "addLabels": [
     "renovate"
   ],
-  "enabledManagers": ["regex"],
-  "automergeStrategy": "rebase",
-  "customManagers": [
-    {
-      "customType": "regex",
-      "fileMatch": [
-        "^.*docker-compose\\.json$"
-      ],
-      "matchStrings": [
-        "\"image\": \"(?<depName>.*?):(?<currentValue>.*?)\","
-      ],
-      "datasourceTemplate": "docker"
-    }
+  "automerge": false,
+  "enabledManagers": [
+    "docker-compose",
+    "dockerfile"
   ],
+  "includePaths": [
+    "apps/*/docker-compose.yml",
+    "images/*/Dockerfile"
+  ],
+  "docker-compose": {
+    "fileMatch": [
+      "^apps/[^/]+/docker-compose\\.yml$"
+    ]
+  },
   "packageRules": [
     {
-      "matchUpdateTypes": [
-        "minor",
-        "major",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "automerge": false
-    },
-    {
-      "matchDepTypes": [
-        "devDependencies"
-      ],
-      "automerge": false
-    },
-    {
+      "description": "Database upgrades can need a data migration, so do them by hand",
       "matchPackageNames": [
         "mariadb",
         "mysql",
-        "monogdb",
+        "mongo",
         "postgres",
         "redis"
       ],
       "enabled": false
+    },
+    {
+      "matchPackageNames": [
+        "revenz/fileflows"
+      ],
+      "prBodyNotes": [
+        ":warning: Update your FileFlows nodes to match this server version."
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "ghcr.io/haveagitgat/tdarr"
+      ],
+      "prBodyNotes": [
+        ":warning: Update your Tdarr nodes to match this server version."
+      ]
+    },
+    {
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "postUpgradeTasks": {
+        "commands": [
+          "bun ./scripts/update-config.ts '{{{packageFile}}}' '{{{depName}}}' '{{{newValue}}}'",
+          "bun install && bun run test"
+        ],
+        "fileFilters": [
+          "apps/*/config.json"
+        ],
+        "executionMode": "update"
+      }
+    },
+    {
+      "description": "Rebuilds keep the same tag, so follow the digest",
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/larray/nextcloud-smb"
+      ],
+      "pinDigests": true
     }
-  ],
-  "postUpgradeTasks": {
-    "commands": [
-      "bun ./scripts/update-config.ts {{packageFile}} {{newVersion}}",
-      "bun install && bun run test"
-    ],
-    "fileFilters": [
-      "**/*"
-    ],
-    "executionMode": "update"
-  }
+  ]
 }

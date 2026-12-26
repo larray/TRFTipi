@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   cupsd:
-    image: olbat/cupsd:latest
+    image: olbat/cupsd:latest@sha256:3a9d7c319f4153c87e16db4edb6ef6c317aa7e71f8abe65c3419cc9aca851194
     restart: unless-stopped
     ports:
       - 631:631/tcp

@@ -12,13 +12,13 @@
   "author": "bootimus.com - Gary Bowers",
   "source": "https://hub.docker.com/r/garybowers/bootimus",
   "website": "https://bootimus.com/",
-  "exposable": true,
+  "exposable": false,
   "no_gui": false,
   "supported_architectures": [
     "amd64",
     "arm64"
   ],
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "0.1.81",
   "dynamic_config": true,
   "deprecated": false,
@@ -36,6 +36,6 @@
   ],
   "https": false,
   "created_at": 1795127575826,
-  "updated_at": 1795127588572,
+  "updated_at": 1798310017213,
   "force_pull": false
 }

@@ -17,15 +17,31 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 1,
-  "version": "latest",
+  "tipi_version": 2,
+  "version": "4.7.1",
   "dynamic_config": true,
   "deprecated": false,
   "force_expose": false,
   "generate_vapid_keys": false,
-  "form_fields": [],
+  "form_fields": [
+    {
+      "type": "url",
+      "label": "Shlink server URL",
+      "hint": "Address of your Shlink server, including https://",
+      "placeholder": "https://shlink.example.com",
+      "required": true,
+      "env_variable": "SHLINK_CLIENT_SERVER_URL"
+    },
+    {
+      "type": "password",
+      "label": "Shlink API key",
+      "hint": "Anyone who can open this web client can read this key, so keep the app private.",
+      "required": true,
+      "env_variable": "SHLINK_CLIENT_API_KEY"
+    }
+  ],
   "https": false,
   "created_at": 1784737509148,
-  "updated_at": 1784737509148,
+  "updated_at": 1798307602292,
   "force_pull": false
 }

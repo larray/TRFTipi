@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   mesh-web:
-    image: ghcr.io/suchmememanyskill/mesh-organiser:latest
+    image: ghcr.io/suchmememanyskill/mesh-organiser:v2.1.0
     volumes:
       - ${APP_DATA_DIR}/cfg:/cfg
     environment:

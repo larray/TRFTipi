@@ -1,12 +1,5 @@
----
-name: pocket-id
-short_desc: User-created custom app
-version: 2.8.0
----
+# Pocket ID
 
-# pocket-id
+Pocket ID is an easy-to-use OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.
 
-Pocket-ID.org
-
-
-
+It only supports passkey authentication, so there are no passwords. See the [documentation](https://pocket-id.org/docs).
