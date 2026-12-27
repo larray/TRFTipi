@@ -11,6 +11,18 @@ This is a separate app with its own empty data. It does not take over an existin
 The External Storage app is turned on during installation. Go to **Administration settings > External storage**,
 add **SMB/CIFS**, and enter the server, share and account.
 
+## Active Directory over LDAPS
+
+If your domain controller's certificate comes from your own certificate authority, add the CA certificate:
+
+1. Export the CA certificate in **Base-64 (PEM)** format. Include any intermediate CA.
+2. Copy each one as its own `.crt` file into the app's `data/certs` folder, for example
+   `~/runtipi/app-data/trfruntipi/nextcloud-smb/data/certs/ad-ca.crt`.
+3. Restart the app.
+
+Then enable **LDAP user and group backend** and use `ldaps://<domain controller name>` with port `636`.
+The name must match the one on the controller's certificate.
+
 ## Keeping credentials safe
 
 - Use an SMB account made for Nextcloud, with access to only the shares it needs.
