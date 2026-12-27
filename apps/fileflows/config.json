@@ -3,7 +3,7 @@
   "name": "FileFlows",
   "urn": "fileflows:_user",
   "available": true,
-  "port": 80,
+  "port": 8876,
   "categories": [
     "development"
   ],
@@ -18,7 +18,7 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "26.11",
   "dynamic_config": true,
   "deprecated": false,
@@ -27,6 +27,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1792522906615,
-  "updated_at": 1796514169121,
+  "updated_at": 1798400398051,
   "force_pull": false
 }
