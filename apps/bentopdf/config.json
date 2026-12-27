@@ -3,7 +3,7 @@
   "name": "BentoPDF",
   "urn": "bentopdf:_user",
   "available": true,
-  "port": 80,
+  "port": 8875,
   "categories": [
     "development"
   ],
@@ -27,6 +27,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1784825697647,
-  "updated_at": 1798360352351,
+  "updated_at": 1798400060775,
   "force_pull": false
 }
