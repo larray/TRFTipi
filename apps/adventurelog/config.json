@@ -1,0 +1,66 @@
+{
+  "id": "adventurelog",
+  "name": "AdventureLog",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8725,
+  "tipi_version": 1,
+  "version": "v0.14.0",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "description": "AdventureLog is a self-hosted travel tracker and trip planner. Log places you have visited, plan itineraries and see them on a world map.",
+  "short_desc": "Travel tracker and trip planner",
+  "author": "Sean Morley",
+  "source": "https://github.com/seanmorley15/AdventureLog",
+  "website": "https://adventurelog.app",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Admin username",
+      "min": 3,
+      "max": 50,
+      "required": true,
+      "env_variable": "ADVENTURELOG_ADMIN_USER"
+    },
+    {
+      "type": "password",
+      "label": "Admin password",
+      "hint": "At least 12 characters. A weak one is replaced with a random password, printed once in the logs",
+      "min": 12,
+      "max": 64,
+      "required": true,
+      "env_variable": "ADVENTURELOG_ADMIN_PASSWORD"
+    },
+    {
+      "type": "email",
+      "label": "Admin email",
+      "required": true,
+      "env_variable": "ADVENTURELOG_ADMIN_EMAIL"
+    },
+    {
+      "type": "boolean",
+      "label": "Disable new sign-ups",
+      "hint": "Leave on unless other people should be able to create their own accounts",
+      "default": true,
+      "required": false,
+      "env_variable": "ADVENTURELOG_DISABLE_REGISTRATION"
+    },
+    {
+      "type": "random",
+      "label": "Database password",
+      "min": 32,
+      "encoding": "hex",
+      "required": true,
+      "env_variable": "ADVENTURELOG_DB_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "amd64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "created_at": 1798408599088,
+  "updated_at": 1798408599088
+}
