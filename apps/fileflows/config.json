@@ -5,7 +5,8 @@
   "available": true,
   "port": 7563,
   "categories": [
-    "development"
+    "media",
+    "automation"
   ],
   "description": "FileFlows lets you monitor and process any file type with custom flows. Videos, audio, images, archives, comics, eBooks—you name it!",
   "short_desc": "FileFlows lets you monitor and process any file type with custom flows.",
@@ -18,7 +19,7 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 8,
+  "tipi_version": 9,
   "version": "26.11",
   "dynamic_config": true,
   "deprecated": false,
@@ -27,6 +28,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1792522906615,
-  "updated_at": 1798400628272,
+  "updated_at": 1798407870620,
   "force_pull": false
 }

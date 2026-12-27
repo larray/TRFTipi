@@ -4,7 +4,7 @@
   "urn": "pocket-id:_user",
   "available": true,
   "categories": [
-    "development"
+    "security"
   ],
   "description": "Pocket ID is an easy-to-use OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.",
   "short_desc": "OpenID Connect and OAuth 2.0 provider with passkey sign-in",
@@ -17,7 +17,7 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "v3.4.0",
   "dynamic_config": true,
   "deprecated": false,
@@ -26,6 +26,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1780943885200,
-  "updated_at": 1798308877791,
+  "updated_at": 1798407870620,
   "force_pull": false
 }

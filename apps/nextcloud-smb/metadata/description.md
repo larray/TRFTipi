@@ -16,8 +16,13 @@ add **SMB/CIFS**, and enter the server, share and account.
 If your domain controller's certificate comes from your own certificate authority, add the CA certificate:
 
 1. Export the CA certificate in **Base-64 (PEM)** format. Include any intermediate CA.
-2. Copy each one as its own `.crt` file into the app's `data/certs` folder, for example
-   `~/runtipi/app-data/trfruntipi/nextcloud-smb/data/certs/ad-ca.crt`.
+2. Copy each one as its own `.crt` file into the app's `data/certs` folder. From the folder that holds the
+   certificate on your Docker host:
+
+   ```bash
+   sudo cp ad-ca.crt ~/runtipi/app-data/trfruntipi/nextcloud-smb/data/certs/
+   ```
+
 3. Restart the app.
 
 Then enable **LDAP user and group backend** and use `ldaps://<domain controller name>` with port `636`.
