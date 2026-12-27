@@ -3,7 +3,7 @@
   "name": "FileFlows",
   "urn": "fileflows:_user",
   "available": true,
-  "port": 8876,
+  "port": 7563,
   "categories": [
     "development"
   ],
@@ -27,6 +27,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1792522906615,
-  "updated_at": 1798400398051,
+  "updated_at": 1798400628272,
   "force_pull": false
 }

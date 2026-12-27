@@ -3,7 +3,7 @@
   "name": "CUPS Print Server",
   "urn": "cups:_user",
   "available": true,
-  "port": 631,
+  "port": 5082,
   "categories": [
     "development"
   ],
@@ -18,7 +18,7 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "latest",
   "dynamic_config": true,
   "deprecated": false,
@@ -27,6 +27,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1786571004818,
-  "updated_at": 1798308877791,
+  "updated_at": 1798400628272,
   "force_pull": false
 }
