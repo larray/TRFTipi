@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   shlink-web-client:
-    image: shlinkio/shlink-web-client:4.7.1
+    image: shlinkio/shlink-web-client:4.9.1
     environment:
       - SHLINK_SERVER_URL=${SHLINK_CLIENT_SERVER_URL}
       - SHLINK_SERVER_API_KEY=${SHLINK_CLIENT_API_KEY}
