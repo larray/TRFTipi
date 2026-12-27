@@ -1,0 +1,40 @@
+x-runtipi:
+  schema_version: 2
+services:
+  adventurelog:
+    image: ghcr.io/seanmorley15/adventurelog:v0.14.0
+    restart: unless-stopped
+    stop_grace_period: 70s
+    environment:
+      - SITE_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - PGHOST=db-adventurelog
+      - POSTGRES_DB=adventurelog
+      - POSTGRES_USER=tipi
+      - POSTGRES_PASSWORD=${ADVENTURELOG_DB_PASSWORD}
+      - DJANGO_ADMIN_USERNAME=${ADVENTURELOG_ADMIN_USER}
+      - DJANGO_ADMIN_PASSWORD=${ADVENTURELOG_ADMIN_PASSWORD}
+      - DJANGO_ADMIN_EMAIL=${ADVENTURELOG_ADMIN_EMAIL}
+      - DISABLE_REGISTRATION=${ADVENTURELOG_DISABLE_REGISTRATION:-true}
+    volumes:
+      - ${APP_DATA_DIR}/data/media:/code/media
+    depends_on:
+      db-adventurelog:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+
+  db-adventurelog:
+    image: postgis/postgis:16-3.5
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=adventurelog
+      - POSTGRES_USER=tipi
+      - POSTGRES_PASSWORD=${ADVENTURELOG_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U tipi -d adventurelog"]
+      interval: 5s
+      timeout: 5s
+      retries: 30

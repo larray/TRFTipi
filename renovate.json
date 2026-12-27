@@ -27,6 +27,7 @@
         "mariadb",
         "mysql",
         "mongo",
+        "postgis/postgis",
         "postgres",
         "redis"
       ],
