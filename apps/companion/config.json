@@ -4,7 +4,8 @@
   "urn": "companion:_user",
   "available": true,
   "categories": [
-    "development"
+    "media",
+    "automation"
   ],
   "description": "Custom application: companion",
   "short_desc": "Versatile shotbox for everybody!",
@@ -17,7 +18,7 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "v5.1.5",
   "dynamic_config": true,
   "deprecated": false,
@@ -26,6 +27,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1788477363941,
-  "updated_at": 1798308877791,
+  "updated_at": 1798407870620,
   "force_pull": false
 }

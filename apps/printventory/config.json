@@ -4,7 +4,8 @@
   "urn": "printventory:_user",
   "available": true,
   "categories": [
-    "development"
+    "data",
+    "utilities"
   ],
   "description": "Custom application: printventory",
   "short_desc": "Your local 3D model library, finally organized",
@@ -17,7 +18,7 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "2.2.11",
   "dynamic_config": true,
   "deprecated": false,
@@ -26,6 +27,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1790778394171,
-  "updated_at": 1798403274261,
+  "updated_at": 1798407870620,
   "force_pull": false
 }

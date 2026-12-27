@@ -1,7 +1,10 @@
 services:
   nextcloud:
     image: &nextcloud-image ghcr.io/larray/nextcloud-smb:35.0.4@sha256:7cb74b97aad11cce6af7b9877d37e5bd78af838e432b9db91291c2519c9c0e7d
+    # Add any CA certificates from data/certs to the trust store, then start as usual.
+    entrypoint: ["sh", "-c", "update-ca-certificates; exec /entrypoint.sh apache2-foreground"]
     environment:
+      - LDAPTLS_CACERT=/etc/ssl/certs/ca-certificates.crt
       - POSTGRES_HOST=db-nextcloud-smb
       - REDIS_HOST=redis-nextcloud-smb
       - POSTGRES_USER=tipi
@@ -14,6 +17,7 @@ services:
       - OVERWRITEPROTOCOL=${APP_PROTOCOL:-http}
     volumes:
       - ${APP_DATA_DIR}/data/nextcloud:/var/www/html
+      - ${APP_DATA_DIR}/data/certs:/usr/local/share/ca-certificates/custom:ro
     depends_on:
       - db-nextcloud-smb
       - redis-nextcloud-smb
@@ -38,9 +42,12 @@ services:
 
   cron-nextcloud-smb:
     image: *nextcloud-image
-    entrypoint: /cron.sh
+    entrypoint: ["sh", "-c", "update-ca-certificates; exec /cron.sh"]
+    environment:
+      - LDAPTLS_CACERT=/etc/ssl/certs/ca-certificates.crt
     volumes:
       - ${APP_DATA_DIR}/data/nextcloud:/var/www/html
+      - ${APP_DATA_DIR}/data/certs:/usr/local/share/ca-certificates/custom:ro
     depends_on:
       - db-nextcloud-smb
       - redis-nextcloud-smb
