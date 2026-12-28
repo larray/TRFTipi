@@ -1,0 +1,55 @@
+x-runtipi:
+  schema_version: 2
+services:
+  rustguac:
+    image: sol1/rustguac:1.16.2
+    restart: unless-stopped
+    user: root
+    entrypoint: ["/usr/bin/tini", "--"]
+    # Write config.toml from the install settings, then run the image's own start
+    # script as its normal user. There is no web certificate in the config, so the
+    # web interface is plain HTTP for Traefik. guacd inside the container stays on TLS.
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        list() { printf '%s' "$$1" | tr -d ' "' | sed 's/[^,][^,]*/"&"/g'; }
+        C=/opt/rustguac/config.toml
+        {
+          echo 'listen_addr = "0.0.0.0:8089"'
+          echo 'guacd_addr = "127.0.0.1:4822"'
+          echo 'db_path = "/opt/rustguac/data/rustguac.db"'
+          echo 'static_path = "/opt/rustguac/static"'
+          echo "trusted_proxies = [$$(list "$$TRUSTED_PROXIES")]"
+          for p in ssh rdp vnc; do echo "$${p}_allowed_networks = [$$(list "$$TARGET_NETWORKS")]"; done
+          printf '[recording]\npath = "/opt/rustguac/recordings"\n'
+          printf '[tls]\nguacd_cert_path = "/opt/rustguac/tls/cert.pem"\n'
+          if [ -n "$$OIDC_ISSUER" ]; then
+            printf '[oidc]\nissuer_url = "%s"\nclient_id = "%s"\n' "$$OIDC_ISSUER" "$$OIDC_CLIENT_ID"
+            printf 'redirect_uri = "%s/auth/callback"\ndefault_role = "viewer"\n' "$$PUBLIC_URL"
+          fi
+          if [ -n "$$VAULT_ADDRESS" ]; then
+            printf '[vault]\naddr = "%s"\nrole_id = "%s"\n' "$$VAULT_ADDRESS" "$$VAULT_ROLE_ID"
+          fi
+        } > "$$C"
+        chown -R rustguac:rustguac "$$C" /opt/rustguac/data /opt/rustguac/recordings /opt/rustguac/drives
+        export HOME=/home/rustguac
+        exec setpriv --reuid=rustguac --regid=rustguac --init-groups /opt/rustguac/entrypoint.sh
+    environment:
+      - PUBLIC_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - TARGET_NETWORKS=${RUSTGUAC_TARGET_NETWORKS:-10.0.0.0/8,192.168.0.0/16}
+      - TRUSTED_PROXIES=${RUSTGUAC_TRUSTED_PROXIES:-172.16.0.0/12,10.128.0.0/16}
+      - OIDC_ISSUER=${RUSTGUAC_OIDC_ISSUER:-}
+      - OIDC_CLIENT_ID=${RUSTGUAC_OIDC_CLIENT_ID:-}
+      - OIDC_CLIENT_SECRET=${RUSTGUAC_OIDC_CLIENT_SECRET:-}
+      - VAULT_ADDRESS=${RUSTGUAC_VAULT_ADDR:-}
+      - VAULT_ROLE_ID=${RUSTGUAC_VAULT_ROLE_ID:-}
+      - VAULT_SECRET_ID=${RUSTGUAC_VAULT_SECRET_ID:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/opt/rustguac/data
+      - ${APP_DATA_DIR}/data/recordings:/opt/rustguac/recordings
+      - ${APP_DATA_DIR}/data/drives:/opt/rustguac/drives
+    x-runtipi:
+      is_main: true
+      internal_port: 8089
