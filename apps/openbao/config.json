@@ -15,7 +15,16 @@
   "author": "OpenBao",
   "source": "https://github.com/openbao/openbao",
   "website": "https://openbao.org",
-  "form_fields": [],
+  "form_fields": [
+    {
+      "type": "boolean",
+      "label": "Unseal automatically",
+      "env_variable": "OPENBAO_AUTO_UNSEAL",
+      "default": false,
+      "required": false,
+      "hint": "Less safe: the unseal key is stored on this server. Read the description before changing this"
+    }
+  ],
   "supported_architectures": [
     "amd64",
     "arm64"

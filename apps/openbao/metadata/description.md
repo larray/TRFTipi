@@ -8,20 +8,58 @@ Run the commands below on your Docker host. First set a shortcut for the current
 bao() { sudo docker exec -it "$(sudo docker ps -qf name=openbao_trfruntipi-openbao-1)" bao "$@"; }
 ```
 
+## Unsealing: choose one
+
+OpenBao encrypts its data and cannot read it until it is **unsealed**.
+
+- **Manual (default):** you enter two keys after every restart. The server holds nothing that can open the data.
+- **Automatic:** turn on **Unseal automatically** in the app settings. It survives reboots unattended,
+  but anyone with root access to the server, or a copy of its whole disk, can read your secrets.
+
+With automatic unsealing, the app creates a key file at `/etc/openbao-seal/unseal.key` on your server.
+It is outside the app's data folder, so **RunTipi backups do not include it**. Keep a copy somewhere
+safe, away from this server. Without it, the stored secrets cannot be recovered. This prints it as text:
+
+```bash
+sudo base64 /etc/openbao-seal/unseal.key
+```
+
+To restore it, decode that text back into the same file with `base64 -d`.
+
 ## First start
 
-OpenBao starts empty and **sealed**. Initialize it once:
+OpenBao starts empty. Initialize it once, with the command for your choice.
+
+Manual:
 
 ```bash
 bao operator init -key-shares=3 -key-threshold=2
 ```
 
-This prints three unseal keys and a root token, **only once**. Keep them in a password manager, away
-from this server. If you lose the unseal keys, the stored secrets cannot be recovered.
+Automatic:
 
-## Unseal after every restart
+```bash
+bao operator init -recovery-shares=3 -recovery-threshold=2
+```
 
-After an app restart or server reboot, run this twice, entering a different key each time:
+This prints three keys and a root token, **only once**. Keep them in a password manager, away from this
+server. With automatic unsealing they are "recovery keys": they authorize changes, but **cannot** open
+the data without the key file.
+
+## Switching later
+
+Change **Unseal automatically** in the app settings, let the app restart, then run this twice, entering
+a different key each time:
+
+```bash
+bao operator unseal -migrate
+```
+
+After switching to manual, the former recovery keys are your unseal keys.
+
+## Unseal after every restart (manual only)
+
+Run this twice, entering a different key each time:
 
 ```bash
 bao operator unseal

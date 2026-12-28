@@ -4,12 +4,33 @@ services:
   openbao:
     image: openbao/openbao:2.7.4
     restart: unless-stopped
-    # Start as root so the data folder can be handed to the openbao user, which then runs the server.
+    # Start as root so the folders can be handed to the openbao user, which then runs the server.
     user: root
-    command: ["server"]
+    # With auto-unseal on, make a key on first start and tell OpenBao to unseal with it.
+    # The key is kept outside the app data folder, so app backups do not contain it.
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        KEY=/openbao/seal/unseal.key
+        if [ "$$AUTO_UNSEAL" = "true" ]; then
+          if [ ! -s "$$KEY" ]; then
+            (umask 077; head -c 32 /dev/urandom > "$$KEY")
+            echo "Created a new unseal key in /etc/openbao-seal on the host. Back it up."
+          fi
+          chown openbao:openbao "$$KEY"
+          chmod 400 "$$KEY"
+          echo '{"seal":{"static":{"current_key_id":"1","current_key":"file:///openbao/seal/unseal.key"}}}' > /openbao/config/seal.json
+        elif [ -s "$$KEY" ] && [ -n "$$(ls -A /openbao/file)" ]; then
+          # A key exists but auto-unseal is off: allows moving back to manual unsealing.
+          echo '{"seal":{"static":{"disabled":"true","current_key_id":"1","current_key":"file:///openbao/seal/unseal.key"}}}' > /openbao/config/seal.json
+        fi
+        exec docker-entrypoint.sh server
     environment:
       # For the bao command inside the container
       - BAO_ADDR=http://127.0.0.1:8200
+      - AUTO_UNSEAL=${OPENBAO_AUTO_UNSEAL:-false}
       # A real server with data on disk, in place of the image's in-memory dev mode.
       # Plain HTTP here; Traefik provides HTTPS.
       - >-
@@ -20,6 +41,7 @@ services:
         "listener": {"tcp": {"address": "0.0.0.0:8200", "tls_disable": true}}}
     volumes:
       - ${APP_DATA_DIR}/data/file:/openbao/file
+      - /etc/openbao-seal:/openbao/seal
     x-runtipi:
       is_main: true
       internal_port: 8200
