@@ -19,8 +19,8 @@
     "amd64",
     "arm64"
   ],
-  "tipi_version": 3,
-  "version": "2.86.01",
+  "tipi_version": 4,
+  "version": "3.14.00",
   "dynamic_config": true,
   "deprecated": false,
   "force_expose": false,
@@ -28,6 +28,6 @@
   "form_fields": [],
   "https": false,
   "created_at": 1786542923264,
-  "updated_at": 1798407870620,
+  "updated_at": 1798450575319,
   "force_pull": false
 }
