@@ -1,0 +1,26 @@
+{
+  "id": "zoraxy",
+  "name": "Zoraxy",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8790,
+  "tipi_version": 1,
+  "version": "v3.3.5",
+  "categories": [
+    "network"
+  ],
+  "description": "Zoraxy is a reverse proxy and forwarding tool with a web interface, with web load balancing and TCP/UDP forwarding.",
+  "short_desc": "Reverse proxy with a web interface",
+  "author": "tobychui",
+  "source": "https://github.com/tobychui/zoraxy",
+  "website": "https://zoraxy.aroz.org",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "created_at": 1798499130367,
+  "updated_at": 1798499130367
+}
