@@ -1,0 +1,82 @@
+{
+  "id": "rustguac",
+  "name": "rustguac",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8689,
+  "tipi_version": 1,
+  "version": "1.16.2",
+  "categories": [
+    "utilities",
+    "network"
+  ],
+  "description": "rustguac is a browser-based remote access gateway for SSH, RDP and VNC, with session recording, roles and single sign-on. Built on Apache Guacamole's guacd.",
+  "short_desc": "Browser SSH, RDP and VNC gateway",
+  "author": "Sol1",
+  "source": "https://github.com/sol1/rustguac",
+  "website": "https://github.com/sol1/rustguac",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Networks sessions may connect to",
+      "env_variable": "RUSTGUAC_TARGET_NETWORKS",
+      "default": "10.0.0.0/8,192.168.0.0/16",
+      "required": false,
+      "hint": "Comma-separated CIDR ranges for SSH, RDP and VNC"
+    },
+    {
+      "type": "text",
+      "label": "Trusted proxy networks",
+      "env_variable": "RUSTGUAC_TRUSTED_PROXIES",
+      "default": "172.16.0.0/12,10.128.0.0/16",
+      "required": false,
+      "hint": "Docker networks Traefik connects from, so logs show real client addresses"
+    },
+    {
+      "type": "url",
+      "label": "OIDC issuer URL",
+      "env_variable": "RUSTGUAC_OIDC_ISSUER",
+      "required": false,
+      "hint": "Optional single sign-on, for example your Pocket ID address"
+    },
+    {
+      "type": "text",
+      "label": "OIDC client ID",
+      "env_variable": "RUSTGUAC_OIDC_CLIENT_ID",
+      "required": false
+    },
+    {
+      "type": "password",
+      "label": "OIDC client secret",
+      "env_variable": "RUSTGUAC_OIDC_CLIENT_SECRET",
+      "required": false
+    },
+    {
+      "type": "url",
+      "label": "Vault or OpenBao address",
+      "env_variable": "RUSTGUAC_VAULT_ADDR",
+      "required": false,
+      "hint": "Optional. Needed to save connections"
+    },
+    {
+      "type": "text",
+      "label": "Vault AppRole role ID",
+      "env_variable": "RUSTGUAC_VAULT_ROLE_ID",
+      "required": false
+    },
+    {
+      "type": "password",
+      "label": "Vault AppRole secret ID",
+      "env_variable": "RUSTGUAC_VAULT_SECRET_ID",
+      "required": false
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "created_at": 1798432225907,
+  "updated_at": 1798432225907
+}
