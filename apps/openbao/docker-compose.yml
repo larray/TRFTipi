@@ -1,0 +1,25 @@
+x-runtipi:
+  schema_version: 2
+services:
+  openbao:
+    image: openbao/openbao:2.7.4
+    restart: unless-stopped
+    # Start as root so the data folder can be handed to the openbao user, which then runs the server.
+    user: root
+    command: ["server"]
+    environment:
+      # For the bao command inside the container
+      - BAO_ADDR=http://127.0.0.1:8200
+      # A real server with data on disk, in place of the image's in-memory dev mode.
+      # Plain HTTP here; Traefik provides HTTPS.
+      - >-
+        BAO_LOCAL_CONFIG={"ui": true,
+        "api_addr": "${APP_PROTOCOL:-http}://${APP_DOMAIN}",
+        "cluster_addr": "http://127.0.0.1:8201",
+        "storage": {"raft": {"path": "/openbao/file", "node_id": "openbao-1"}},
+        "listener": {"tcp": {"address": "0.0.0.0:8200", "tls_disable": true}}}
+    volumes:
+      - ${APP_DATA_DIR}/data/file:/openbao/file
+    x-runtipi:
+      is_main: true
+      internal_port: 8200

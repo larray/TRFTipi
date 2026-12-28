@@ -23,8 +23,8 @@ must provide HTTPS. Without it, your API key and sessions cross the network unen
 
 ## Saved connections
 
-Saved connections need HashiCorp Vault or OpenBao, which this app does not include. Without one you can
-still start one-off sessions. See the
+Saved connections need HashiCorp Vault or OpenBao. This store has an **OpenBao** app, whose description
+lists the setup steps. Without one you can still start one-off sessions. See also the
 [Vault setup](https://github.com/sol1/rustguac/blob/main/docs/integrations.md).
 
 ## Single sign-on
@@ -38,7 +38,9 @@ sudo docker exec -u rustguac "$(sudo docker ps -qf name=rustguac_trfruntipi-rust
 
 ## Not included
 
-Web browser sessions and virtual desktops need access to the Docker socket, which gives the app control
-of the whole server. This app does not mount it, so those session types do not work.
+- **Virtual desktops** need access to the Docker socket, which gives the app control of the whole server.
+  This app does not mount it.
+- **Web browser sessions** are not set up. By default they also use the Docker socket. rustguac can
+  instead run the browser inside its own container, which needs an extra security profile.
 
 The settings file is rewritten from the install settings at every start, so edits to `config.toml` are lost.
