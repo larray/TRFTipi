@@ -16,8 +16,8 @@
     "images/*/Dockerfile"
   ],
   "docker-compose": {
-    "fileMatch": [
-      "^apps/[^/]+/docker-compose\\.yml$"
+    "managerFilePatterns": [
+      "/^apps/[^/]+/docker-compose\\.yml$/"
     ]
   },
   "packageRules": [
