@@ -1,0 +1,97 @@
+{
+  "id": "tracearr",
+  "name": "Tracearr",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8765,
+  "tipi_version": 1,
+  "version": "3.5.0",
+  "categories": [
+    "media",
+    "utilities"
+  ],
+  "description": "Tracearr monitors Plex, Jellyfin and Emby servers from one dashboard. See live streams, watch history and library statistics, and get alerts about account sharing.",
+  "short_desc": "Monitor Plex, Jellyfin and Emby",
+  "author": "Connor Gallopo",
+  "source": "https://github.com/connorgallopo/Tracearr",
+  "website": "https://tracearr.com",
+  "form_fields": [
+    {
+      "type": "password",
+      "label": "Setup claim code",
+      "hint": "Make one up. Tracearr asks for it when you create the owner account, so nobody else can claim it first",
+      "min": 8,
+      "max": 64,
+      "required": true,
+      "env_variable": "TRACEARR_CLAIM_CODE"
+    },
+    {
+      "type": "text",
+      "label": "Trusted proxy networks",
+      "hint": "Docker networks Traefik connects from, so Tracearr sees real client addresses",
+      "default": "172.16.0.0/12,10.128.0.0/16",
+      "required": false,
+      "env_variable": "TRACEARR_TRUSTED_PROXIES"
+    },
+    {
+      "type": "url",
+      "label": "OIDC issuer URL",
+      "hint": "Optional single sign-on, for example your Authentik or Pocket ID address",
+      "required": false,
+      "env_variable": "TRACEARR_OIDC_ISSUER"
+    },
+    {
+      "type": "text",
+      "label": "OIDC client ID",
+      "required": false,
+      "env_variable": "TRACEARR_OIDC_CLIENT_ID"
+    },
+    {
+      "type": "password",
+      "label": "OIDC client secret",
+      "max": 512,
+      "required": false,
+      "env_variable": "TRACEARR_OIDC_CLIENT_SECRET"
+    },
+    {
+      "type": "text",
+      "label": "OIDC button name",
+      "hint": "Shown on the sign-in page",
+      "default": "SSO",
+      "required": false,
+      "env_variable": "TRACEARR_OIDC_NAME"
+    },
+    {
+      "type": "random",
+      "label": "Sign-in secret",
+      "min": 64,
+      "encoding": "hex",
+      "required": true,
+      "env_variable": "TRACEARR_JWT_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Cookie secret",
+      "min": 64,
+      "encoding": "hex",
+      "required": true,
+      "env_variable": "TRACEARR_COOKIE_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Database password",
+      "min": 32,
+      "encoding": "hex",
+      "required": true,
+      "env_variable": "TRACEARR_DB_PASSWORD"
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "created_at": 1798566548000,
+  "updated_at": 1798566548000
+}

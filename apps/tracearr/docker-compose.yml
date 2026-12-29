@@ -1,0 +1,82 @@
+x-runtipi:
+  schema_version: 2
+services:
+  tracearr:
+    image: ghcr.io/connorgallopo/tracearr:3.5.0
+    restart: unless-stopped
+    user: root
+    # Docker creates the data folders as root, but Tracearr runs as its own user.
+    # Hand them over on the first start, then run the image's own start script as that user.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        for d in /data/backup /data/tracearr/image-cache; do
+          [ "$$(stat -c %U "$$d")" = tracearr ] || chown -R tracearr:nodejs "$$d"
+        done
+        exec su -s /bin/sh tracearr -c 'exec /entrypoint.sh node apps/server/dist/index.js'
+    environment:
+      - TZ=${TZ}
+      - DATABASE_URL=postgres://tipi:${TRACEARR_DB_PASSWORD}@tracearr-db:5432/tracearr
+      - REDIS_URL=redis://tracearr-redis:6379
+      - JWT_SECRET=${TRACEARR_JWT_SECRET}
+      - COOKIE_SECRET=${TRACEARR_COOKIE_SECRET}
+      - CLAIM_CODE=${TRACEARR_CLAIM_CODE}
+      - TRUST_PROXY=${TRACEARR_TRUSTED_PROXIES:-172.16.0.0/12,10.128.0.0/16}
+      - OIDC_ISSUER_URL=${TRACEARR_OIDC_ISSUER:-}
+      - OIDC_CLIENT_ID=${TRACEARR_OIDC_CLIENT_ID:-}
+      - OIDC_CLIENT_SECRET=${TRACEARR_OIDC_CLIENT_SECRET:-}
+      - OIDC_PROVIDER_NAME=${TRACEARR_OIDC_NAME:-SSO}
+    volumes:
+      - ${APP_DATA_DIR}/data/backup:/data/backup
+      - ${APP_DATA_DIR}/data/image-cache:/data/tracearr/image-cache
+    depends_on:
+      tracearr-db:
+        condition: service_healthy
+      tracearr-redis:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+
+  tracearr-db:
+    # Tracearr needs the TimescaleDB extension. This is the build its own release tests use.
+    image: timescale/timescaledb:2.29.1-pg18
+    restart: unless-stopped
+    shm_size: 512mb
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    command:
+      - postgres
+      - -c
+      - timescaledb.telemetry_level=off
+      - -c
+      - max_locks_per_transaction=4096
+      - -c
+      - max_connections=150
+    environment:
+      - POSTGRES_DB=tracearr
+      - POSTGRES_USER=tipi
+      - POSTGRES_PASSWORD=${TRACEARR_DB_PASSWORD}
+      - TIMESCALEDB_TELEMETRY=off
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U tipi -d tracearr"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  tracearr-redis:
+    image: redis:8.12.2-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ${APP_DATA_DIR}/data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

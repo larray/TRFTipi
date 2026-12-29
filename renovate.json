@@ -29,7 +29,8 @@
         "mongo",
         "postgis/postgis",
         "postgres",
-        "redis"
+        "redis",
+        "timescale/timescaledb"
       ],
       "enabled": false
     },
