@@ -1,0 +1,38 @@
+# runtipi-version-service: upsnap
+x-runtipi:
+  schema_version: 2
+services:
+  # RunTipi adds no Traefik routes to a host-network service, so this forwarder
+  # on the normal Docker network is the main service and gets them instead.
+  upsnap-proxy:
+    image: alpine/socat:1.8.1.3
+    restart: unless-stopped
+    command:
+      - TCP-LISTEN:8090,fork,reuseaddr
+      - TCP:${UPSNAP_SERVER_ADDR}:8383
+    user: nobody
+    read_only: true
+    cap_drop:
+      - ALL
+    x-runtipi:
+      internal_port: "8090"
+      is_main: true
+
+  # Host network, so that wake packets reach the LAN.
+  upsnap:
+    image: ghcr.io/seriousm4x/upsnap:5.7.7
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - UPSNAP_HTTP_LISTEN=0.0.0.0:8383
+      - UPSNAP_SCAN_RANGE=${UPSNAP_SCAN_RANGE:-}
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/pb_data
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+      # RunTipi may create the data folder as another user.
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true

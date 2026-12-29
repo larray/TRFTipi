@@ -1,0 +1,43 @@
+{
+  "id": "upsnap",
+  "name": "UpSnap",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8385,
+  "tipi_version": 1,
+  "version": "5.7.7",
+  "categories": [
+    "network",
+    "utilities"
+  ],
+  "description": "UpSnap is a Wake-on-LAN web app with sign-in, per-user permissions, scheduled wake and shutdown, and network scanning.",
+  "short_desc": "Wake-on-LAN with a web interface",
+  "author": "seriousm4x",
+  "source": "https://github.com/seriousm4x/UpSnap",
+  "website": "https://github.com/seriousm4x/UpSnap",
+  "form_fields": [
+    {
+      "type": "ip",
+      "label": "Server IP address",
+      "hint": "LAN IP of this Docker host, used by the web interface forwarder",
+      "placeholder": "10.0.4.10",
+      "required": true,
+      "env_variable": "UPSNAP_SERVER_ADDR"
+    },
+    {
+      "type": "text",
+      "label": "Network scan range",
+      "hint": "Optional, for example 10.0.4.0/22",
+      "required": false,
+      "env_variable": "UPSNAP_SCAN_RANGE"
+    }
+  ],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "created_at": 1798502886985,
+  "updated_at": 1798502886985
+}
