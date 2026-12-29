@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   technitium:
-    image: docker.io/technitium/dns-server:15.4.0
+    image: docker.io/technitium/dns-server:15.6.2
     ports:
       - ${INTERNAL_IP}:53:53/tcp
       - ${INTERNAL_IP}:53:53/udp
