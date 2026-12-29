@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   termix:
-    image: ghcr.io/lukegus/termix:26.10.2
+    image: ghcr.io/lukegus/termix:26.12.2
     restart: unless-stopped
     volumes:
       - termix-data:/app/data
