@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   tdarr:
-    image: ghcr.io/haveagitgat/tdarr:2.86.01
+    image: ghcr.io/haveagitgat/tdarr:2.96.01
     ports:
       - 8266:8266/tcp
     volumes:
