@@ -1,0 +1,26 @@
+{
+  "id": "support-fins",
+  "name": "Support Fins",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8731,
+  "tipi_version": 1,
+  "version": "v1.0.30",
+  "categories": [
+    "utilities"
+  ],
+  "description": "Support Fins adds thin snap-off supports to 3D print models. Load an STL, 3MF, STEP or OBJ, rotate it, and export it with the supports built in. Models are processed in your browser and are not uploaded.",
+  "short_desc": "Snap-off supports for 3D prints",
+  "author": "gittrahan",
+  "source": "https://github.com/gittrahan/support-fins",
+  "website": "https://printfins.com",
+  "form_fields": [],
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "created_at": 1798571214013,
+  "updated_at": 1798571214013
+}
