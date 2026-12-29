@@ -5,7 +5,7 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 8689,
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "1.16.2",
   "categories": [
     "utilities",
@@ -50,6 +50,7 @@
       "type": "password",
       "label": "OIDC client secret",
       "env_variable": "RUSTGUAC_OIDC_CLIENT_SECRET",
+      "max": 512,
       "required": false
     },
     {
@@ -78,5 +79,5 @@
   ],
   "min_tipi_version": "4.5.0",
   "created_at": 1798432225907,
-  "updated_at": 1798432225907
+  "updated_at": 1798564407544
 }
