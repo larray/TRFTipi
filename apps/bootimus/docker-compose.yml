@@ -20,7 +20,7 @@ services:
 
   bootimus:
     container_name: bootimus
-    image: garybowers/bootimus:0.1.82
+    image: garybowers/bootimus:0.2.1
     restart: unless-stopped
     network_mode: host
     environment:
