@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 8689,
-  "tipi_version": 3,
-  "version": "1.16.2",
+  "tipi_version": 4,
+  "version": "1.17.1",
   "categories": [
     "utilities",
     "network"
@@ -79,5 +79,5 @@
   ],
   "min_tipi_version": "4.5.0",
   "created_at": 1798432225907,
-  "updated_at": 1798566086510
+  "updated_at": 1798699914058
 }

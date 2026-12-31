@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   rustguac:
-    image: sol1/rustguac:1.16.2
+    image: sol1/rustguac:1.17.1
     restart: unless-stopped
     user: root
     entrypoint: ["/usr/bin/tini", "--"]
