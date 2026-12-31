@@ -51,7 +51,10 @@
       ]
     },
     {
-      "description": "3.x needs a CPU with AVX2, which the server does not have",
+      "description": "Stay on 2.x until the final 3.x release. The beta app follows 3.x",
+      "matchFileNames": [
+        "apps/printventory/**"
+      ],
       "matchPackageNames": [
         "printventory/printventory"
       ],
