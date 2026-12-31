@@ -1,0 +1,32 @@
+{
+  "id": "printventory-beta",
+  "name": "Printventory Beta",
+  "urn": "printventory-beta:_user",
+  "available": true,
+  "port": 8396,
+  "categories": [
+    "data",
+    "utilities"
+  ],
+  "description": "Beta releases of Printventory, with their own library, so you can test them beside the stable app.",
+  "short_desc": "Test Printventory betas beside the stable app",
+  "author": "TechJeeper",
+  "source": "https://github.com/TechJeeper/Printventory",
+  "website": "https://printventory.com/",
+  "exposable": true,
+  "no_gui": false,
+  "supported_architectures": [
+    "amd64"
+  ],
+  "tipi_version": 1,
+  "version": "3.0.8",
+  "dynamic_config": true,
+  "deprecated": false,
+  "force_expose": false,
+  "generate_vapid_keys": false,
+  "form_fields": [],
+  "https": false,
+  "created_at": 1798700372988,
+  "updated_at": 1798700372988,
+  "force_pull": false
+}
