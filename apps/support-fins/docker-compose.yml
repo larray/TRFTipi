@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   support-fins:
-    image: ghcr.io/gittrahan/support-fins:v1.0.31
+    image: ghcr.io/gittrahan/support-fins:v1.0.32
     restart: unless-stopped
     read_only: true
     tmpfs:
