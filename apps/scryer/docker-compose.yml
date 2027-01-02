@@ -2,7 +2,7 @@ x-runtipi:
   schema_version: 2
 services:
   scryer:
-    image: ghcr.io/scryer-media/scryer:0.24.0
+    image: ghcr.io/scryer-media/scryer:0.24.2
     environment:
       - PUID=1000
       - PGID=1000
